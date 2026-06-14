@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Giới Thiệu Box Group</title>
+    <style>
+        /* Reset cài đặt cơ bản */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+        
+        body { 
+            background: #0d0e15; 
+            color: #fff; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Khung Panel Giới Thiệu Chính */
+        .group-panel {
+            background: rgba(20, 22, 37, 0.9);
+            border: 2px solid #3b82f6; /* Viền xanh công nghệ */
+            border-radius: 16px;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        /* Ảnh đại diện (Avatar) của Nhóm */
+        .group-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid #3b82f6;
+            margin: 0 auto 15px auto;
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+
+        /* Tên nhóm */
+        .group-name {
+            font-size: 24px;
+            font-weight: 800;
+            color: #3b82f6;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Trạng thái hoạt động và số lượng thành viên */
+        .group-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981; /* Màu xanh lá cây */
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Đoạn giới thiệu mô tả ngắn về Nhóm */
+        .group-description {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #3b82f6;
+            text-align: left;
+        }
+
+        /* Danh sách các quy định / quyền lợi ngắn */
+        .group-rules {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 25px;
+            font-size: 13px;
+            color: #ccc;
+        }
+        .group-rules li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Nút tham gia nhóm */
+        .join-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s ease;
+        }
+        .join-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+        }
+
+        /* Hoạt họa hiệu ứng */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Khung Panel Giới Thiệu -->
+    <div class="group-panel">
+        <!-- Ảnh Đại Diện Nhóm (Thay link ảnh của bạn vào đây) -->
+        <img class="group-avatar" src="https://cdn.phototourl.com/free/2026-06-14-37e43bf3-b58d-443f-a624-957fcde31a93.jpg" alt="Group Avatar">
+        
+        <!-- Tên Nhóm của bạn -->
+        <h2 class="group-name">DEV TUAN ANH GROUP</h2>
+        
+        <!-- Trạng thái hiện tại -->
+        <div class="group-status">
+            <span class="status-dot"></span>
+            <span>Đang Hoạt Động (2,500+ Thành viên)</span>
+        </div>
+        
+        <!-- Lời giới thiệu Box Group -->
+        <div class="group-description">
+            Chào mừng bạn đến với Box Group chính thức! Đây là nơi giao lưu, chia sẻ kinh nghiệm, cập nhật các bản mod/panel mới nhất và kết bạn leo rank mỗi ngày cùng các game thủ chuyên nghiệp.
+        </div>
+        
+        <!-- Tiêu chí ngắn của nhóm -->
+        <ul class="group-rules">
+            <li>🔹 Giao lưu văn minh, không chửi tục</li>
+            <li>🔹 Cập nhật thông tin nhanh và chính xác nhất</li>
+            <li>🔹 Hỗ trợ cài đặt, sửa lỗi phần mềm miễn phí</li>
+        </ul>
+        
+        <!-- Nút bấm truy cập link (Thay link nhóm của bạn vào href) -->
+        <a href="https://t.me/VNH4KGAME" target="_blank" class="join-btn">🚀 THAM GIA BOX GROUP NGAY</a>
+    </div>
+
+</body>
+</html>
